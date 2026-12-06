@@ -2,29 +2,30 @@ import { Global, css } from "@emotion/react";
 import styled from "@emotion/styled";
 
 export const colors = {
-  cobalt: "#7c5cff",
-  violet: "#8b5cf6",
-  lilac: "rgba(139, 92, 246, 0.35)",
-  cyan: "#22d3ee",
-  pink: "#f472b6",
+  cobalt: "#b24a80",
+  violet: "#b24a80",
+  lilac: "rgba(142, 33, 85, 0.35)",
+  cyan: "#E8A0C0",
+  pink: "#f6c6da",
   sun: "#ffd43b",
-  ink: "#eaf0ff",
-  paper: "#05060f",
-  muted: "#9aa3c7",
+  ink: "#f6ebf0",
+  paper: "#170a12",
+  muted: "#bba7b2",
   line: "rgba(255, 255, 255, 0.12)",
-  card: "rgba(14, 17, 38, 0.72)",
+  card: "rgba(38, 14, 29, 0.72)",
 };
 
 export const fonts = {
-  display: '"Bricolage Grotesque", system-ui, sans-serif',
-  body: '"Instrument Sans", system-ui, sans-serif',
+  display: '"Instrument Serif", Georgia, serif',
+  body: '"Inter", system-ui, sans-serif',
   mono: '"JetBrains Mono", ui-monospace, monospace',
 };
 
 const styles = css`
-  @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap");
+  @import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap");
   *, *::before, *::after { box-sizing: border-box; }
   html.lenis, html.lenis body { height: auto; }
+  @media (max-width: 800px) { *, *::before, *::after { backdrop-filter: none !important; } } /* blur behind glass cards is what makes phones stutter */
   .lenis.lenis-smooth { scroll-behavior: auto !important; }
   .lenis.lenis-stopped { overflow: hidden; }
   body {
@@ -32,7 +33,9 @@ const styles = css`
     font-family: ${fonts.body}; font-size: 17px; line-height: 1.6; overflow-x: hidden;
   }
   main { position: relative; z-index: 1; }
-  h1, h2, h3 { font-family: ${fonts.display}; }
+  h1, h2, h3 { font-family: ${fonts.display}; font-weight: 400; }
+  em { font-style: italic; }
+  h1, h2, h3, .big, .name, .chip b, .links b, .stat b { word-spacing: 0.1em; }
   a { color: inherit; }
   ::selection { background: ${colors.violet}; color: #fff; }
   section[id] { scroll-margin-top: 70px; }
@@ -44,7 +47,7 @@ const styles = css`
   @keyframes spin { to { transform: rotate(360deg); } }
   @keyframes floatT { from { translate: 0 -8px; } to { translate: 0 10px; } }
   @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-14px); } }
-  @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.55); } 50% { box-shadow: 0 0 0 10px rgba(34, 211, 238, 0); } }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(232, 160, 192, 0.55); } 50% { box-shadow: 0 0 0 10px rgba(232, 160, 192, 0); } }
   @keyframes shine { to { background-position: 200% center; } }
   @keyframes marquee { to { transform: translateX(-50%); } }
   @keyframes blink { 50% { opacity: 0; } }
@@ -56,7 +59,7 @@ const styles = css`
   article { position: relative; overflow: hidden; transition: transform 0.3s, border-color 0.3s; }
   article::before {
     content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.3s;
-    background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgba(124, 92, 255, 0.18), transparent 45%);
+    background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgba(142, 33, 85, 0.18), transparent 45%);
   }
   article:hover::before { opacity: 1; }
 `;
@@ -65,20 +68,15 @@ export default function GlobalStyles() {
   return <Global styles={styles} />;
 }
 
-/* Shared layout: sticky heading on the left, content on the right */
+/* Shared layout: mono label, big serif heading with an italic rose ending, content below */
 export const Block = styled.section`
-  max-width: 1120px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 110px 6vw 0;
-  display: grid;
-  grid-template-columns: minmax(160px, 1fr) 3.2fr;
-  gap: 40px;
-  > header { position: sticky; top: 100px; align-self: start; }
-  > header::before { content: "// ${(p) => p.id || ""}"; display: block; margin-bottom: 8px; font: 500 13px ${fonts.mono}; color: ${colors.cyan}; text-transform: lowercase; }
-  h2 { margin: 0; font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.1; letter-spacing: -0.02em; font-weight: 800;
-    background: linear-gradient(90deg, #fff, ${colors.cyan}, ${colors.violet}, #fff); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 6s linear infinite; }
-  @media (max-width: 800px) {
-    grid-template-columns: 1fr; gap: 24px; padding-top: 80px;
-    > header { position: static; }
-  }
+  padding: 120px 6vw 0;
+  > header { margin-bottom: 44px; }
+  > header::before { content: "${(p) => p.id || ""}"; display: block; margin-bottom: 14px; font: 500 12px ${fonts.mono}; letter-spacing: 0.22em; text-transform: uppercase; color: ${colors.cyan}; }
+  h2 { margin: 0; font-family: ${fonts.display}; font-size: clamp(2.8rem, 6.4vw, 5.2rem); line-height: 1.02; letter-spacing: -0.025em; font-weight: 400; color: #f6ebf0; }
+  h2 em { color: ${colors.cyan}; padding-right: 0.05em; }
+  h2 small { margin-left: 12px; font: 500 14px ${fonts.mono}; letter-spacing: 0.1em; color: ${colors.cyan}; vertical-align: super; }
+  @media (max-width: 800px) { padding-top: 80px; }
 `;

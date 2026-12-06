@@ -10,9 +10,9 @@ export default function Effects() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let w, h, raf, stars = [], shots = [], px = 0, py = 0, tx = 0, ty = 0;
     const resize = () => {
-      const d = Math.min(2, window.devicePixelRatio || 1);
+      const d = Math.min(1.5, window.devicePixelRatio || 1);
       w = c.width = innerWidth * d; h = c.height = innerHeight * d; c.style.width = "100%"; c.style.height = "100%";
-      stars = Array.from({ length: Math.round((innerWidth * innerHeight) / 7000) }, () => ({
+      stars = Array.from({ length: Math.round((innerWidth * innerHeight) / (innerWidth < 700 ? 14000 : 7000)) }, () => ({
         x: Math.random() * w, y: Math.random() * h, r: (Math.random() * 1.3 + 0.3) * d,
         z: Math.random() * 0.9 + 0.1, t: Math.random() * 6.28, s: Math.random() * 0.02 + 0.005,
       }));
@@ -23,7 +23,7 @@ export default function Effects() {
       for (const s of stars) {
         s.t += s.s;
         ctx.globalAlpha = 0.35 + 0.65 * Math.abs(Math.sin(s.t));
-        ctx.fillStyle = s.z > 0.7 ? "#9be7ff" : "#fff";
+        ctx.fillStyle = s.z > 0.7 ? "#f0c4d8" : "#fff";
         ctx.beginPath(); ctx.arc((s.x + px * s.z * 30 + w) % w, (s.y + py * s.z * 30 + h) % h, s.r * s.z + 0.3, 0, 6.28); ctx.fill();
       }
       if (Math.random() < 0.006 && shots.length < 2) shots.push({ x: Math.random() * w, y: Math.random() * h * 0.5, l: 0, v: 14 + Math.random() * 8 });
@@ -50,8 +50,8 @@ export default function Effects() {
 
   return (
     <>
-      <canvas ref={canvas} aria-hidden="true" style={{ position: "fixed", inset: 0, zIndex: 0, pointerEvents: "none", background: "radial-gradient(ellipse at 20% 0%, #121638 0%, #05060f 55%)" }} />
-      <div ref={glow} aria-hidden="true" style={{ position: "fixed", top: 0, left: 0, width: 400, height: 400, zIndex: 0, pointerEvents: "none", borderRadius: "50%", background: "radial-gradient(circle, rgba(124,92,255,.16), transparent 65%)", transition: "transform .15s ease-out", willChange: "transform" }} />
+      <canvas ref={canvas} aria-hidden="true" style={{ position: "fixed", inset: 0, zIndex: 0, pointerEvents: "none", background: "radial-gradient(ellipse at 20% 0%, #4a1230 0%, #170a12 55%)" }} />
+      <div ref={glow} aria-hidden="true" style={{ position: "fixed", top: 0, left: 0, width: 400, height: 400, zIndex: 0, pointerEvents: "none", borderRadius: "50%", background: "radial-gradient(circle, rgba(142, 33, 85,.16), transparent 65%)", transition: "transform .15s ease-out", willChange: "transform" }} />
     </>
   );
 }

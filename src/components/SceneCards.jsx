@@ -9,13 +9,15 @@ import { colors } from "../styles/GlobalStyles";
 */
 const Panel = styled.div`
   position: absolute;
+  left: var(--l); top: var(--t);
+  @media (max-width: 700px) { left: var(--ml); top: var(--mt); padding: 0.8em 0.9em 0.9em; }
   z-index: ${(p) => p.z || 1};
   width: ${(p) => p.w}em;
   padding: 1em 1.1em 1.1em;
   border-radius: 1em;
   background: ${colors.card};
   border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(124, 92, 255, 0.18);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(142, 33, 85, 0.18);
   backdrop-filter: blur(14px);
   animation: floatT ${(p) => 4 + ((p.w * 7) % 4)}s ease-in-out infinite alternate;
   color: ${colors.ink};
@@ -38,8 +40,8 @@ const Row = styled.div`display: flex; align-items: center; gap: 0.6em;`;
 
 const Box = styled.span`
   display: inline-grid; place-items: center; flex: none; width: 1.1em; height: 1.1em; border-radius: 0.25em;
-  border: 1.5px solid #b8bccb; background: ${(p) => (p.on ? colors.cyan : "transparent")}; border-color: ${(p) => (p.on ? colors.cyan : "#5c648c")};
-  color: #04050d; font-size: 0.8em; line-height: 1;
+  border: 1.5px solid #b8bccb; background: ${(p) => (p.on ? colors.cyan : "transparent")}; border-color: ${(p) => (p.on ? colors.cyan : "#7b6070")};
+  color: #1a0912; font-size: 0.8em; line-height: 1;
 `;
 
 const FileIcon = styled.span`
@@ -49,34 +51,39 @@ const FileIcon = styled.span`
 
 const Avatar = styled.span`
   display: grid; place-items: center; flex: none; width: 1.8em; height: 1.8em; border-radius: 50%;
-  background: linear-gradient(135deg, #ff9bd8, ${colors.violet}); color: #fff; font-size: 0.8em; font-weight: 700;
+  background: linear-gradient(135deg, #c0598a, ${colors.violet}); color: #fff; font-size: 0.8em; font-weight: 700;
 `;
 
 const Bars = styled.div`
   display: flex; align-items: flex-end; gap: 0.5em; height: 5em;
-  span { flex: 1; background: linear-gradient(180deg, #22d3ee, #7c5cff); border-radius: 0.2em 0.2em 0 0; }
+  span { flex: 1; background: linear-gradient(180deg, #E8A0C0, #b24a80); border-radius: 0.2em 0.2em 0 0; }
 `;
 
 const Pie = styled.span`
   display: block; width: 4.6em; height: 4.6em; border-radius: 50%;
-  background: conic-gradient(#f26bc0 0 34%, #fdab3d 34% 100%);
+  background: conic-gradient(#b24a80 0 34%, #E8A0C0 34% 100%);
 `;
 
 const Skeleton = styled.span`display: block; height: 0.5em; border-radius: 1em; background: rgba(255, 255, 255, 0.1); margin-top: 0.6em; width: ${(p) => p.w || "70%"};`;
 
+// left/top = desktop position, ml/mt = phone position (phones show only the cards without "hide").
+// Desktop: cards stay in the left and right columns so none cover the character or each other.
 export const CARD_SPECS = [
-  { key: "integrations", left: "9%", top: "5%", dx: 80, dy: 90 },
-  { key: "docs", left: "58%", top: "10%", dx: -30, dy: 70 },
-  { key: "dash", left: "66%", top: "3%", dx: -90, dy: 90, z: 2 },
-  { key: "files", left: "19%", top: "41%", dx: 60, dy: -20 },
-  { key: "conv", left: "4%", top: "60%", dx: 90, dy: -70, z: 2 },
-  { key: "data", left: "63%", top: "43%", dx: -70, dy: -10 },
-  { key: "updates", left: "77%", top: "55%", dx: -90, dy: -60, z: 2 },
+  { key: "integrations", left: "4%", top: "12%", ml: "3%", mt: "12%", dx: 80, dy: 90 },
+  { key: "docs", left: "23%", top: "12%", ml: "51%", mt: "12%", dx: 40, dy: 70 },
+  { key: "dash", left: "70%", top: "12%", ml: "3%", mt: "37%", dx: -90, dy: 90, z: 2 },
+  { key: "files", left: "17%", top: "40%", dx: 60, dy: -20, hide: true },
+  { key: "conv", left: "3%", top: "62%", dx: 90, dy: -70, z: 2, hide: true },
+  { key: "data", left: "69%", top: "41%", dx: -70, dy: -10, hide: true },
+  { key: "updates", left: "82%", top: "72%", ml: "53%", mt: "37%", dx: -90, dy: -60, z: 2 },
 ];
 
 export default function SceneCards() {
   const spec = (k) => CARD_SPECS.find((c) => c.key === k);
-  const common = (k, w) => ({ className: "card", "data-dx": spec(k).dx, "data-dy": spec(k).dy, style: { left: spec(k).left, top: spec(k).top }, z: spec(k).z, w });
+  const common = (k, w) => {
+    const s = spec(k);
+    return { className: s.hide ? "card nomobile" : "card", "data-dx": s.dx, "data-dy": s.dy, style: { "--l": s.left, "--t": s.top, "--ml": s.ml, "--mt": s.mt }, z: s.z, w };
+  };
 
   return (
     <div aria-hidden="true">
@@ -86,7 +93,7 @@ export default function SceneCards() {
           <Hex bg="#222a35">React</Hex>
           <Hex bg="#512bd4">.NET</Hex>
           <Hex bg="#00758f">MySQL</Hex>
-          <Hex bg="#1d2347" fg="#9aa3c7">+6</Hex>
+          <Hex bg="#33182a" fg="#bba7b2">+7</Hex>
         </Row>
       </Panel>
 
@@ -95,8 +102,9 @@ export default function SceneCards() {
         <div className="white">
           <strong className="small">At E2o Technologies</strong>
           <Row className="small" style={{ marginTop: "0.5em" }}><Box on>✓</Box>Ahllo, live</Row>
-          <Row className="small" style={{ marginTop: "0.4em" }}><Box on>✓</Box>HRMS, live</Row>
           <Row className="small" style={{ marginTop: "0.4em" }}><Box>{""}</Box>Ahllo mobile app, learning React Native</Row>
+          <strong className="small" style={{ display: "block", marginTop: "0.7em" }}>At Byposs</strong>
+          <Row className="small" style={{ marginTop: "0.4em" }}><Box on>✓</Box>HRMS software</Row>
         </div>
       </Panel>
 
@@ -104,8 +112,8 @@ export default function SceneCards() {
         <h4>Dashboard</h4>
         <Row style={{ alignItems: "stretch", gap: "0.8em" }}>
           <div className="white" style={{ flex: 1 }}>
-            <strong style={{ fontSize: "1.5em" }}>3</strong>
-            <div className="small muted">live sites</div>
+            <strong style={{ fontSize: "1.5em" }}>2</strong>
+            <div className="small muted">live products</div>
             <Bars style={{ marginTop: "0.6em" }}>
               {[40, 20, 80, 30, 15].map((h, i) => <span key={i} style={{ height: `${h}%` }} />)}
             </Bars>
@@ -114,11 +122,11 @@ export default function SceneCards() {
         </Row>
       </Panel>
 
-      <Panel {...common("files", 14)}>
+      <Panel {...common("files", 16)}>
         <h4>Recent files</h4>
         {[["JS", "#e0a800", "EmployeePage.jsx"], ["JS", "#e0a800", "ShiftAssignment.jsx"], ["C#", "#68217a", "BulkAttendanceRepository.cs"]].map(([t, bg, n]) => (
           <div className="white" key={n} style={{ marginBottom: "0.5em" }}>
-            <Row><FileIcon bg={bg}>{t}</FileIcon><span className="small">{n}</span></Row>
+            <Row><FileIcon bg={bg}>{t}</FileIcon><span className="small" style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{n}</span></Row>
           </div>
         ))}
       </Panel>
@@ -126,7 +134,7 @@ export default function SceneCards() {
       <Panel {...common("conv", 13)}>
         <h4>About me</h4>
         <div className="white small">
-          <div style={{ background: "rgba(124, 92, 255, 0.3)", borderRadius: "0.5em", padding: "0.5em 0.6em" }}>Why did you move from Physics to code?</div>
+          <div style={{ background: "rgba(142, 33, 85, 0.3)", borderRadius: "0.5em", padding: "0.5em 0.6em" }}>Why did you move from Physics to code?</div>
           <p className="muted" style={{ margin: "0.7em 0 0" }}>Physics taught me to break a system down. Code lets me build one.</p>
         </div>
       </Panel>
@@ -136,7 +144,7 @@ export default function SceneCards() {
         <div className="white">
           <strong style={{ color: colors.cyan }}>E2o Technologies</strong>
           <Row className="small" style={{ justifyContent: "space-between", marginTop: "0.6em" }}><span>Full Stack Developer</span><Avatar>K</Avatar></Row>
-          <Row className="small" style={{ justifyContent: "space-between", marginTop: "0.3em" }}><span>Ahllo and HRMS, live</span><Avatar>K</Avatar></Row>
+          <Row className="small" style={{ justifyContent: "space-between", marginTop: "0.3em" }}><span>Ahllo, live</span><Avatar>K</Avatar></Row>
           <Skeleton w="80%" /><Skeleton w="55%" />
         </div>
       </Panel>
