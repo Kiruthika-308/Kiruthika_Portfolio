@@ -24,7 +24,9 @@ export const fonts = {
 const styles = css`
   @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap");
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: hidden; }
   body {
     margin: 0; background: ${colors.paper}; color: ${colors.ink};
     font-family: ${fonts.body}; font-size: 17px; line-height: 1.6; overflow-x: hidden;
@@ -47,7 +49,6 @@ const styles = css`
   @keyframes marquee { to { transform: translateX(-50%); } }
   @keyframes blink { 50% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 

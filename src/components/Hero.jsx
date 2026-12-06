@@ -18,9 +18,9 @@ const SOCIAL = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/kiruthika-rengarajan-387805317/", Icon: Linkedin },
   { label: "Email", href: "mailto:kiruthika.rengarajan@gmail.com", Icon: Mail },
 ];
-const ROLES = ["Full Stack Developer", "React Engineer", ".NET + MySQL Builder", "React Native Developer"];
-const STATS = [[3, "Live products at E2o"], [5, "Projects built"], [6, "Months internship"], [2, "Degrees"]];
-const STACK = ["React JS", "React Native", "JavaScript", "ASP.NET", ".NET", "C#", "MySQL", "SQL Server", "HTML5", "CSS3", "Python"];
+const ROLES = ["Full Stack Developer", "React Engineer", ".NET + MySQL Builder", "React Native Learner"];
+const STATS = [[2, "Live sites at E2o"], [4, "Projects built"], [6, "Months internship"], [2, "Degrees"]];
+const STACK = ["React JS", "React Native", "JavaScript", "ASP.NET", ".NET", "C#", "MySQL", "SQL Server", "HTML5", "CSS3"];
 const ORBIT = [["React", 0], [".NET", 90], ["MySQL", 180], ["React Native", 270]];
 
 const Section = styled.section`
@@ -51,7 +51,8 @@ const Section = styled.section`
   .ring.r2 { inset: -7%; border: 1px solid rgba(34, 211, 238, 0.28); animation-duration: 45s; animation-direction: reverse; }
   .face { position: absolute; inset: 8%; border-radius: 50%; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; animation: bob 5s ease-in-out infinite alternate;
     background: radial-gradient(circle at 30% 25%, #2a2f6b, #0b0e24 70%); box-shadow: 0 0 80px rgba(124, 92, 255, 0.45), inset 0 0 40px rgba(34, 211, 238, 0.18); border: 2px solid rgba(255, 255, 255, 0.14); }
-  .face img { width: 118%; max-width: none; height: auto; display: block; margin-bottom: -2%; }
+  .pop { position: absolute; left: 8%; right: 8%; top: -9%; bottom: 8%; overflow: hidden; border-radius: 0 0 9999px 9999px; display: flex; align-items: flex-end; justify-content: center; animation: bob 5s ease-in-out infinite alternate; }
+  .pop img { flex: none; width: 114%; max-width: none; height: auto; display: block; margin-bottom: -4%; }
   .face b { font: 800 clamp(4rem, 9vw, 7rem) ${fonts.display}; letter-spacing: -0.05em; background: linear-gradient(135deg, ${colors.cyan}, ${colors.violet}); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .face small { position: absolute; bottom: 14%; font: 500 12px ${fonts.mono}; color: ${colors.muted}; }
   .orbit { position: absolute; inset: -4%; animation: spin 18s linear infinite; }
@@ -68,23 +69,12 @@ const Section = styled.section`
   .marquee div { display: flex; width: max-content; gap: 48px; animation: marquee 28s linear infinite; }
   .marquee span { font: 600 1.15rem ${fonts.display}; color: ${colors.muted}; white-space: nowrap; }
   .marquee span::before { content: "✦"; margin-right: 48px; color: ${colors.violet}; }
-  .wave { position: relative; margin-top: 30px; max-width: 1240px; width: 100%; align-self: center; }
-  .wave svg { display: block; width: 100%; height: 110px; }
-  .wave path { fill: none; stroke: ${colors.cyan}; stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 6px ${colors.cyan}); }
-  .wave .base { stroke: rgba(255, 255, 255, 0.2); stroke-width: 1; stroke-dasharray: 4 6; }
-  .caps { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; color: ${colors.muted}; }
-  .caps span:nth-of-type(2) { text-align: center; color: ${colors.cyan}; }
-  .caps span:last-of-type { text-align: right; }
   .scroll { align-self: center; margin-top: 18px; color: ${colors.muted}; animation: bob 1.6s ease-in-out infinite alternate; }
   @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .photo { order: -1; width: min(300px, 70vw); } .stats { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 700px) { .caps span:nth-of-type(2) { display: none; } }
 `;
 
 export default function Hero() {
   const root = useRef(null);
-  const path = useRef(null);
-  const touched = useRef(false);
-  const target = useRef(0.5);
   const [role, setRole] = useState("");
 
   useGSAP(() => {
@@ -121,44 +111,17 @@ export default function Hero() {
     return () => clearTimeout(t);
   }, []);
 
-  // wave: left = smooth sine (physics), right = hard square (digital code)
-  useEffect(() => {
-    const el = path.current;
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let m = 0.5, raf;
-    const t0 = performance.now();
-    const draw = (now) => {
-      const t = (now - t0) / 1000;
-      if (!touched.current) target.current = 0.5 + 0.5 * Math.sin(t * 0.5);
-      m += (target.current - m) * 0.08;
-      const k = 0.2 + m * m * 9;
-      const phase = reduce ? 0 : t * 1.2;
-      let d = "";
-      for (let x = 0; x <= 1200; x += 6) {
-        const s = Math.sin((x / 1200) * Math.PI * 6 - phase);
-        const y = 55 - (40 * Math.tanh(k * s)) / Math.tanh(k);
-        d += (x ? "L" : "M") + x + " " + y.toFixed(1);
-      }
-      el.setAttribute("d", d);
-      if (!reduce) raf = requestAnimationFrame(draw);
-    };
-    raf = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(raf);
-  }, []);
-
-  const onMove = (e) => { touched.current = true; target.current = Math.min(1, Math.max(0, e.clientX / innerWidth)); };
-
   return (
-    <Section id="home" ref={root} onPointerMove={onMove}>
+    <Section id="home" ref={root}>
       <div className="blob b1" /><div className="blob b2" />
       <div className="grid">
         <div>
           <span className="hi in"><i />Open to new projects</span>
           <h1 className="in">Kiruthika R.</h1>
-          <p className="role in">Software Developer (Full Stack) at E2o Technologies</p>
+          <p className="role in">Full Stack Developer at E2o Technologies</p>
           <p className="type in" aria-hidden="true">{role}</p>
           <p className="intro in">
-            I started in physics, where you learn to model things that move. Now I build React and React Native front ends on .NET APIs and MySQL, and ship features on live products at E2o Technologies: Ahllo, an HRMS and a mobile app.
+            I started in physics, where you learn to model things that move. Now I build React front ends on .NET APIs and MySQL, work on two live sites at E2o Technologies, Ahllo and an HRMS, and am learning React Native to build the Ahllo mobile app.
           </p>
           <div className="actions in">
             <a className="btn" href="#work">See my work <ArrowDown size={18} /></a>
@@ -170,7 +133,8 @@ export default function Hero() {
         </div>
         <div className="photo">
           <div className="ring" /><div className="ring r2" />
-          <div className="face"><img src={PHOTO} alt="Kiruthika R" /></div>
+          <div className="face" />
+          <div className="pop"><img src={PHOTO} alt="Kiruthika R" /></div>
           <div className="orbit" aria-hidden="true">{ORBIT.map(([n, a]) => <i key={n} style={{ "--a": `${a}deg` }}><span>{n}</span></i>)}</div>
         </div>
       </div>
@@ -178,13 +142,6 @@ export default function Hero() {
         {STATS.map(([n, l]) => <div className="stat" key={l}><b data-to={n}>{n}</b><span>{l}</span></div>)}
       </div>
       <div className="marquee" aria-hidden="true"><div>{[...STACK, ...STACK].map((s, i) => <span key={i}>{s}</span>)}</div></div>
-      <div className="wave in" aria-hidden="true">
-        <svg viewBox="0 0 1200 110" preserveAspectRatio="none">
-          <line className="base" x1="0" y1="55" x2="1200" y2="55" />
-          <path ref={path} />
-        </svg>
-        <div className="caps"><span>BSc Physics, 2023</span><span>Move your pointer across the wave</span><span>MCA and full stack, now</span></div>
-      </div>
     </Section>
   );
 }

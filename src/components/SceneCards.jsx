@@ -91,12 +91,12 @@ export default function SceneCards() {
       </Panel>
 
       <Panel {...common("docs", 16)}>
-        <h4>Live at E2o</h4>
+        <h4>What I work on</h4>
         <div className="white">
-          <strong className="small">Shipped</strong>
-          <Row className="small" style={{ marginTop: "0.5em" }}><Box on>✓</Box>Ship the React Native app</Row>
-          <Row className="small" style={{ marginTop: "0.4em" }}><Box on>✓</Box>Build the HRMS</Row>
-          <Row className="small" style={{ marginTop: "0.4em" }}><Box on>✓</Box>Deliver features on Ahllo</Row>
+          <strong className="small">At E2o Technologies</strong>
+          <Row className="small" style={{ marginTop: "0.5em" }}><Box on>✓</Box>Ahllo, live</Row>
+          <Row className="small" style={{ marginTop: "0.4em" }}><Box on>✓</Box>HRMS, live</Row>
+          <Row className="small" style={{ marginTop: "0.4em" }}><Box>{""}</Box>Ahllo mobile app, learning React Native</Row>
         </div>
       </Panel>
 
@@ -105,7 +105,7 @@ export default function SceneCards() {
         <Row style={{ alignItems: "stretch", gap: "0.8em" }}>
           <div className="white" style={{ flex: 1 }}>
             <strong style={{ fontSize: "1.5em" }}>3</strong>
-            <div className="small muted">live products</div>
+            <div className="small muted">live sites</div>
             <Bars style={{ marginTop: "0.6em" }}>
               {[40, 20, 80, 30, 15].map((h, i) => <span key={i} style={{ height: `${h}%` }} />)}
             </Bars>
@@ -115,8 +115,8 @@ export default function SceneCards() {
       </Panel>
 
       <Panel {...common("files", 14)}>
-        <h4>Files</h4>
-        {[["C#", "#68217a", "SmartRecruit.sln"], ["SQL", "#00758f", "assessment_schema.sql"], ["JS", "#e0a800", "ahllo.jsx"], ["RN", "#087ea4", "App.native.jsx"]].map(([t, bg, n]) => (
+        <h4>Recent files</h4>
+        {[["JS", "#e0a800", "EmployeePage.jsx"], ["JS", "#e0a800", "ShiftAssignment.jsx"], ["C#", "#68217a", "BulkAttendanceRepository.cs"]].map(([t, bg, n]) => (
           <div className="white" key={n} style={{ marginBottom: "0.5em" }}>
             <Row><FileIcon bg={bg}>{t}</FileIcon><span className="small">{n}</span></Row>
           </div>
@@ -124,10 +124,10 @@ export default function SceneCards() {
       </Panel>
 
       <Panel {...common("conv", 13)}>
-        <h4>Conversations</h4>
+        <h4>About me</h4>
         <div className="white small">
-          <div style={{ background: "rgba(124, 92, 255, 0.3)", borderRadius: "0.5em", padding: "0.5em 0.6em" }}>Create a recruitment app with role-based access</div>
-          <p className="muted" style={{ margin: "0.7em 0 0" }}>Here's how I'd structure it: ASP.NET API, MySQL tables, React front end.</p>
+          <div style={{ background: "rgba(124, 92, 255, 0.3)", borderRadius: "0.5em", padding: "0.5em 0.6em" }}>Why did you move from Physics to code?</div>
+          <p className="muted" style={{ margin: "0.7em 0 0" }}>Physics taught me to break a system down. Code lets me build one.</p>
         </div>
       </Panel>
 
@@ -135,8 +135,8 @@ export default function SceneCards() {
         <h4>Experience</h4>
         <div className="white">
           <strong style={{ color: colors.cyan }}>E2o Technologies</strong>
-          <Row className="small" style={{ justifyContent: "space-between", marginTop: "0.6em" }}><span>Software Developer</span><Avatar>K</Avatar></Row>
-          <Row className="small" style={{ justifyContent: "space-between", marginTop: "0.3em" }}><span>Ahllo, HRMS, mobile app</span><Avatar>K</Avatar></Row>
+          <Row className="small" style={{ justifyContent: "space-between", marginTop: "0.6em" }}><span>Full Stack Developer</span><Avatar>K</Avatar></Row>
+          <Row className="small" style={{ justifyContent: "space-between", marginTop: "0.3em" }}><span>Ahllo and HRMS, live</span><Avatar>K</Avatar></Row>
           <Skeleton w="80%" /><Skeleton w="55%" />
         </div>
       </Panel>
@@ -145,7 +145,7 @@ export default function SceneCards() {
         <h4>Updates</h4>
         <div className="white small">
           <Row><Avatar>K</Avatar><strong>Kiruthika</strong></Row>
-          <p style={{ margin: "0.6em 0 0" }}>Hi <span style={{ color: colors.violet }}>@everyone</span>, the React Native app is live. Here's the build.</p>
+          <p style={{ margin: "0.6em 0 0" }}>Hi <span style={{ color: colors.violet }}>@everyone</span>, I'm learning React Native to build the Ahllo mobile app.</p>
         </div>
       </Panel>
     </div>

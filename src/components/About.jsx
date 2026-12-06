@@ -2,19 +2,19 @@ import styled from "@emotion/styled";
 import { Block, colors, fonts } from "../styles/GlobalStyles";
 
 const SKILLS = [
-  ["Languages", ["C#", "JavaScript", "Python"]],
+  ["Languages", ["C#", "JavaScript"]],
   ["Front end", ["React", "HTML5", "CSS3"]],
-  ["Mobile", ["React Native"]],
   ["Back end", ["ASP.NET", "ASP.NET MVC", ".NET", "APIs"]],
   ["Databases", ["MySQL", "Microsoft SQL Server", "SQL queries"]],
   ["Foundations", ["OOP", "MVC architecture", "SDLC", "CRUD operations"]],
   ["Tools", ["Visual Studio", "SQL Server Management Studio", "Cloud hosting basics"]],
+  ["Learning now", ["React Native"]],
 ];
 
 const FACTS = [
   ["Master of Computer Applications", "Fatima College, Madurai. May 2025"],
   ["Bachelor of Science, Physics", "Fatima College, Madurai. May 2023"],
-  ["Certifications", "Web Development & Cloud Hosting, Data Analytics Essentials, SQL Intermediate, Python For Data Science"],
+  ["Certifications", "Web Development & Cloud Hosting, Data Analytics Essentials, SQL Intermediate"],
 ];
 
 const Lead = styled.div`
@@ -46,7 +46,7 @@ export default function About() {
         <Lead>
           <p className="big">Physics taught me to break a system down. Code lets me build one.</p>
           <p>I'm a full stack developer at E2o Technologies in Madurai. I joined as an intern in April 2026, spent six months across React, .NET and MySQL, and moved into a full-time role in October.</p>
-          <p>I studied Physics first, then an MCA, and I've been building database-backed apps since: role-based access, normalized schemas, automated workflows and CRUD screens that people actually use. Today that means Ahllo, an HRMS and a React Native app, all live.</p>
+          <p>I studied Physics first, then an MCA, and I've been building database-backed apps since: role-based access, normalized schemas, automated workflows and CRUD screens that people actually use. Today I work on two live sites, Ahllo and an HRMS, and I'm learning React Native to build the Ahllo mobile app.</p>
           <dl>
             {FACTS.map(([t, d]) => (
               <div className="row" key={t}><dt>{t}</dt><dd>{d}</dd></div>
@@ -59,7 +59,7 @@ export default function About() {
         <header><h2>Skills</h2></header>
         <Rows>
           {SKILLS.map(([group, items]) => (
-            <div className="row skillrow" key={group}>
+            <div className={`row skillrow${group === "Learning now" ? " learn" : ""}`} key={group}>
               <h3>{group}</h3>
               <ul>{items.map((i) => <li key={i}>{i}</li>)}</ul>
             </div>

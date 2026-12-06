@@ -4,24 +4,19 @@ import { Block, colors, fonts } from "../styles/GlobalStyles";
 const LIVE = [
   {
     name: "HRMS",
-    text: "Human resource management system running live at E2o Technologies. React screens on .NET APIs and a MySQL database.",
-    tech: ["React JS", ".NET", "MySQL"],
+    tag: "Live",
+    text: "Live human resource management site. I work on employee records, attendance and leave, shifts and week offs, payroll groups, and face and biometric device punching.",
+    tech: ["React JS", "Ant Design", "ASP.NET Core", "Dapper", "MySQL"],
   },
   {
-    name: "React Native app",
-    text: "Mobile app running live at E2o Technologies, taking the same product to phones.",
-    tech: ["React Native", "Mobile"],
+    name: "Ahllo mobile app",
+    tag: "In progress",
+    text: "The mobile version of Ahllo, built in React Native. I'm learning the framework by building it.",
+    tech: ["React Native"],
   },
 ];
 
 const MORE = [
-  {
-    name: "Static websites",
-    where: "E2o Technologies",
-    when: "Many delivered",
-    text: "Responsive marketing and business sites written by hand.",
-    tech: ["HTML", "CSS"],
-  },
   {
     name: "Smart Recruit Mobile Application",
     where: "Embuzz Technologies Private Limited",
@@ -86,13 +81,13 @@ export default function Projects() {
         <Feature>
           <span className="tag">Live in production</span>
           <h3>Ahllo</h3>
-          <p>A live multi-service platform by E2o Technologies. I deliver React front-end and .NET API features on it, from the MySQL tables to the screen.</p>
-          <ul><li>React JS</li><li>.NET</li><li>MySQL</li></ul>
+          <p>A live multi-service platform by E2o Technologies. I build React front-end and .NET API features on it: services and bookings, video meetings, dynamic forms, digital books, courses, dashboards and reports.</p>
+          <ul><li>React JS</li><li>Ant Design</li><li>ASP.NET Core</li><li>MySQL</li><li>100ms</li></ul>
         </Feature>
         <Pair>
           {LIVE.map((p) => (
             <Live key={p.name}>
-              <span className="tag"><i />Live</span>
+              <span className="tag"><i />{p.tag}</span>
               <h3>{p.name}</h3>
               <p className="where">E2o Technologies</p>
               <p className="text">{p.text}</p>

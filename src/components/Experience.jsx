@@ -4,13 +4,13 @@ import { Block, colors, fonts } from "../styles/GlobalStyles";
 /* Newest first. Copy one block to add a role. */
 const JOBS = [
   {
-    title: "Software Developer (Full Stack)",
+    title: "Full Stack Developer",
     when: "Oct 2026 to now",
     note: "Joined full time after the internship.",
     points: [
       "Develop and maintain features for Ahllo, a live production platform, across the front end and back end.",
       "Build responsive React interfaces integrated with .NET APIs and MySQL databases.",
-      "Work on the live HRMS and the React Native mobile app at E2o Technologies.",
+      "Work on Ahllo and the HRMS, both live, and learn React Native to build the Ahllo mobile app.",
       "Collaborate with the team to deliver, test and improve application functionality.",
     ],
   },

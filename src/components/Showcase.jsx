@@ -23,22 +23,6 @@ const Section = styled.section`
   @media (max-width: 700px) { .card { display: none; } }
 `;
 
-const Headline = styled.h2`
-  position: absolute;
-  top: 13vh;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(760px, 88vw);
-  margin: 0;
-  text-align: center;
-  font-size: clamp(1.7rem, 3.4vw, 2.8rem);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: #fff;
-  text-shadow: 0 0 40px rgba(124, 92, 255, 0.7);
-  opacity: 0;
-`;
-
 const Figure = styled.div`
   position: absolute;
   bottom: -2px; /* the picture's bottom edge sits on the bottom of the screen */
@@ -66,7 +50,7 @@ export default function Showcase() {
         gsap.set(".card", { filter: "blur(0px)" });
 
         const tl = gsap.timeline({
-          scrollTrigger: { trigger: root.current, start: "top top", end: "+=2800", scrub: 1, pin: true },
+          scrollTrigger: { trigger: root.current, start: "top top", end: "+=2400", scrub: 1.2, pin: true, anticipatePin: 1 },
         });
 
         tl.to({}, { duration: 0.5 }); // hold on the line-art picture
@@ -78,11 +62,10 @@ export default function Showcase() {
           tl.to(el, { scale: 0.86, opacity: 0.6, filter: "blur(1.2px)", x: +el.dataset.dx * k, y: +el.dataset.dy * k, duration: 1.4, ease: "power1.inOut" }, 0.5);
         });
 
-        // Phase 2: cards disappear, full colour character, headline appears
+        // Phase 2: cards disappear, full colour character
         tl.to(".card", { opacity: 0, scale: 0.7, filter: "blur(6px)", duration: 1.2, ease: "power1.in" }, 2);
         tl.to(".color", { opacity: 1, duration: 1.2, ease: "none" }, 2);
         tl.to(".line", { opacity: 0, duration: 1.2, ease: "none" }, 2);
-        tl.fromTo(".headline", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1 }, 2.6);
 
         tl.to({}, { duration: 0.6 }); // short hold on the finished picture
       });
@@ -92,7 +75,6 @@ export default function Showcase() {
         gsap.set(".color", { opacity: 1 });
         gsap.set(".line", { opacity: 0 });
         gsap.set(".card", { opacity: 0 });
-        gsap.set(".headline", { opacity: 1 });
       });
     },
     { scope: root }
@@ -100,8 +82,6 @@ export default function Showcase() {
 
   return (
     <Section id="showcase" ref={root}>
-      <Headline className="headline">From the database to the screen, and now to mobile.</Headline>
-
       <SceneCards />
 
       <Figure>
